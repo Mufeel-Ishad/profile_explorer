@@ -85,8 +85,36 @@ Base URL: `https://dummyjson.com`
 
 ## Release APK
 
+Release builds **fail by default** unless signing is configured (prevents silently shipping a debug-signed APK).
+
+### Demo / classroom (debug-signed, opt-in)
+
 ```bash
-flutter build apk --release
+flutter build apk --release -PallowDebugReleaseSigning=true
+```
+
+Or with an env var:
+
+```bash
+# PowerShell
+$env:ALLOW_DEBUG_RELEASE_SIGNING="true"; flutter build apk --release
 ```
 
 Output: `build/app/outputs/flutter-apk/app-release.apk`
+
+### Store / real signing
+
+1. Add `android/key.properties` (gitignored) pointing at your keystore:
+
+```properties
+storePassword=...
+keyPassword=...
+keyAlias=upload
+storeFile=upload-keystore.jks
+```
+
+2. Build without the demo opt-in:
+
+```bash
+flutter build apk --release
+```

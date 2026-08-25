@@ -24,6 +24,9 @@ class _UsersScreenState extends State<UsersScreen> {
     super.initState();
     _scroll.addListener(_onScroll);
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) {
+        return;
+      }
       context.read<UsersProvider>().loadInitial();
     });
   }
@@ -42,14 +45,36 @@ class _UsersScreenState extends State<UsersScreen> {
     }
   }
 
+  void _showActionErrorIfNeeded(UsersProvider users) {
+    final message = users.actionError;
+    if (message == null) {
+      return;
+    }
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) {
+        return;
+      }
+      final messenger = ScaffoldMessenger.of(context);
+      messenger
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(content: Text(message)));
+      context.read<UsersProvider>().clearActionError();
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     final loading = context.select((UsersProvider p) => p.loading);
     final users = context.select((UsersProvider p) => p.users);
     final error = context.select((UsersProvider p) => p.error);
+    final actionError = context.select((UsersProvider p) => p.actionError);
     final loadingMore = context.select((UsersProvider p) => p.loadingMore);
     final isSearching = context.select((UsersProvider p) => p.isSearching);
     final me = context.select((AuthProvider p) => p.user);
+
+    if (actionError != null) {
+      _showActionErrorIfNeeded(context.read<UsersProvider>());
+    }
 
     return Scaffold(
       appBar: AppBar(
@@ -81,7 +106,9 @@ class _UsersScreenState extends State<UsersScreen> {
                 backgroundImage: me.image.isEmpty
                     ? null
                     : NetworkImage(me.image),
-                child: me.image.isEmpty ? Text(me.firstName[0]) : null,
+                child: me.image.isEmpty
+                    ? Text(me.firstName.isEmpty ? '?' : me.firstName[0])
+                    : null,
               ),
               title: Text('Signed in as ${me.fullName}'),
               subtitle: Text(me.email),

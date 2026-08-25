@@ -30,7 +30,11 @@ Future<void> main() async {
     apiClient: apiClient,
     cacheStore: cacheStore,
   );
-  final authProvider = AuthProvider(authRepository);
+  final usersProvider = UsersProvider(userRepository);
+  final authProvider = AuthProvider(
+    authRepository,
+    onSessionCleared: usersProvider.clearSessionState,
+  );
   apiClient.onSessionExpired = authProvider.forceLogout;
 
   runApp(
@@ -45,7 +49,7 @@ Future<void> main() async {
           create: (_) => ConnectivityProvider(NetworkInfo()),
         ),
         ChangeNotifierProvider.value(value: authProvider..bootstrap()),
-        ChangeNotifierProvider(create: (_) => UsersProvider(userRepository)),
+        ChangeNotifierProvider.value(value: usersProvider),
       ],
       child: const ProfileExplorerApp(),
     ),

@@ -6,9 +6,12 @@ import 'package:profile_explorer/data/repositories/auth_repository.dart';
 enum AuthStatus { unknown, authenticated, unauthenticated }
 
 class AuthProvider extends ChangeNotifier {
-  AuthProvider(this._repository);
+  AuthProvider(this._repository, {this.onSessionCleared});
 
   final AuthRepository _repository;
+
+  /// Clears in-memory providers (e.g. users directory) after logout / expiry.
+  final VoidCallback? onSessionCleared;
 
   AuthStatus _status = AuthStatus.unknown;
   UserProfile? _user;
@@ -85,6 +88,7 @@ class AuthProvider extends ChangeNotifier {
 
   Future<void> logout() async {
     await _repository.logout();
+    onSessionCleared?.call();
     _user = null;
     _status = AuthStatus.unauthenticated;
     _error = null;

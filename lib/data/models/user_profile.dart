@@ -134,34 +134,6 @@ class UserProfile {
 
   String get fullName => '$firstName $lastName'.trim();
 
-  UserProfile copyWith({
-    String? firstName,
-    String? lastName,
-    String? email,
-    String? phone,
-  }) {
-    return UserProfile(
-      id: id,
-      firstName: firstName ?? this.firstName,
-      lastName: lastName ?? this.lastName,
-      email: email ?? this.email,
-      phone: phone ?? this.phone,
-      username: username,
-      image: image,
-      age: age,
-      gender: gender,
-      birthDate: birthDate,
-      bloodGroup: bloodGroup,
-      height: height,
-      weight: weight,
-      eyeColor: eyeColor,
-      hair: hair,
-      address: address,
-      company: company,
-      university: university,
-    );
-  }
-
   factory UserProfile.fromJson(Map<String, dynamic> json) {
     return UserProfile(
       id: json['id'] as int? ?? 0,
@@ -219,8 +191,6 @@ class UsersPage {
   final int total;
   final int skip;
   final int limit;
-
-  bool get hasMore => skip + users.length < total;
 
   factory UsersPage.fromJson(Map<String, dynamic> json) {
     final raw = json['users'] as List<dynamic>? ?? const [];
