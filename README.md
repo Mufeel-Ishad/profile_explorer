@@ -70,12 +70,18 @@ Base URL: `https://dummyjson.com`
 | User posts | `GET /posts/user/{id}` |
 
 ## Screenshots
-Add captures under `screenshots/` after running on a device/emulator:
-- Login
-- Users list
-- Profile detail + posts
-- Edit profile
-- Dark theme / offline banner (optional)
+
+| Login | Users (dark) | Users (light) |
+| :---: | :---: | :---: |
+| ![Login](screenshots/login.png) | ![Users dark](screenshots/users-dark.png) | ![Users light](screenshots/users-light.png) |
+
+| Live search | Offline banner |
+| :---: | :---: |
+| ![Search](screenshots/users-search.png) | ![Offline](screenshots/offline-banner.png) |
+
+| Profile detail | Profile posts | Edit profile |
+| :---: | :---: | :---: |
+| ![Profile](screenshots/profile-detail.png) | ![Posts](screenshots/profile-posts.png) | ![Edit](screenshots/edit-profile.png) |
 
 ## Release APK
 
